@@ -3,10 +3,10 @@ import test from "node:test";
 import { bundle } from "../../../tests/helpers/plugin-bundle.mjs";
 
 const { connector, sendWithCloudflare, adaptCloudflareMessage, plugin } = await bundle("email-cloudflare", `
-	export { default as connector } from "./packages/plugin-email-cloudflare/src/mail.ts";
-	export { sendWithCloudflare } from "./packages/plugin-email-cloudflare/src/send.ts";
-	export { adaptCloudflareMessage } from "./packages/plugin-email-cloudflare/src/inbound.ts";
-	export { default as plugin } from "./packages/plugin-email-cloudflare/src/index.ts";
+	export { default as connector } from "./extensions/plugin-email-cloudflare/src/mail.ts";
+	export { sendWithCloudflare } from "./extensions/plugin-email-cloudflare/src/send.ts";
+	export { adaptCloudflareMessage } from "./extensions/plugin-email-cloudflare/src/inbound.ts";
+	export { default as plugin } from "./extensions/plugin-email-cloudflare/src/index.ts";
 `);
 
 test("connector declares the cloudflare provider and the EMAIL binding", () => {
